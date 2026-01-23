@@ -8,7 +8,7 @@ namespace BasicStudentInfo.Repository
 {
     public interface Interface<T> where T : class
     {
-        T GetbyId(int id);
+        T GetById(int id);
         IEnumerable<T> GetAll();
         bool Add(T entity);
         bool Update(T entity);
