@@ -10,20 +10,22 @@ namespace BasicStudentInfo.Services
 {
     public class StudentServices
     {
+        StudentRepository sr;
         public StudentModels GetStudentById(int id)
         {
-            StudentRepository sr = new StudentRepository();
             return sr.GetbyId(id);
         }
         public bool AddStudent(StudentModels student)
         {
-            StudentRepository sr = new StudentRepository();
             return sr.Add(student);
         }
         public bool DeleteStudent(int id)
         {
-            StudentRepository sr = new StudentRepository();
             return sr.Delete(id);
+        }
+        public bool UpdateStudent(StudentModels student)
+        {
+            return sr.Update(student);
         }
     }
 }
