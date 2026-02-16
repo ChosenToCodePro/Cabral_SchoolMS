@@ -14,6 +14,7 @@ namespace BasicStudentInfo.Services
         public StudentModels GetStudentById(int id)
         {
             return sr.GetbyId(id);
+            return sr.GetbyId(id);
         }
         public bool AddStudent(StudentModels student)
         {

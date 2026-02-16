@@ -52,5 +52,18 @@ namespace BasicStudentInfo.Repository
 
             return values;
         }
+
+        public bool Add(T entity)
+        {
+            string tableName = GetTableName();
+            string columns = GetColumnNames();
+            string values = GetColumnValues();
+
+            string query = $"INSERT INTO {tableName} ({columns}) VALUES ({values})";
+
+            int affectedRow = 0;
+            affectedRow = connection.Execute(query, Entity);
+            return affectedRow == 1;
+        }
     }
 }
