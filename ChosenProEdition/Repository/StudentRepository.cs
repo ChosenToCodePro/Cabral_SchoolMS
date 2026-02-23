@@ -13,5 +13,10 @@ namespace ProEditionFiles.Repository
         public StudentRepository(){
 
         }
+
+        internal StudentModels GetbyId(int id)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

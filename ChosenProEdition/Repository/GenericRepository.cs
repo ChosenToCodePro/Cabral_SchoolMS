@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Data;
 using System.Data.Common;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -17,18 +18,18 @@ namespace BasicStudentInfo.Repository
         readonly string connectionString = "Server=PL15\\SQLEXPRESS ; Database=cabral_db; Trusted_Connection=True; MultipleActiveResultSets=True";
         public GenericRepository()
         {
-            connection = new DbConnection(connectionString);
+             connection = new IDbConnection(connectionString);
         }
 
         public string GetTableName(){
             string tableName = "";
             var type = typeof(T);
             var tableAttr = type.GetCustomAttributes<TableAttribute>();
-            if (tableAttr != null) { 
-                tableName = $"[{tableAttr.Name}]"
+            if (tableAttr != null) {
+                tableName = $"[{tableAttr.Name}]";
             }
         }
-        public string GetColumnNames(bool excludeKey = True)
+        public string GetColumnNames(bool excludeKey = true)
         {
             var type = typeof(T);
             var columns = string.Join(",", type.GetProperties()
@@ -48,7 +49,7 @@ namespace BasicStudentInfo.Repository
             var values = string.Join(",", columnValues.Select(p =>
             {
                 return $"@{p.Name}";
-            });
+            }));
 
             return values;
         }
@@ -64,6 +65,26 @@ namespace BasicStudentInfo.Repository
             int affectedRow = 0;
             affectedRow = connection.Execute(query, Entity);
             return affectedRow == 1;
+        }
+
+        public T GetById(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public IEnumerable<T> GetAll()
+        {
+            throw new NotImplementedException();
+        }
+
+        public bool Update(T entity)
+        {
+            throw new NotImplementedException();
+        }
+
+        public bool Delete(int id)
+        {
+            throw new NotImplementedException();
         }
     }
 }
