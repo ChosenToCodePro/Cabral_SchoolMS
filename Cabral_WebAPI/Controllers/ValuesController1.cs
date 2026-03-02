@@ -7,7 +7,7 @@ namespace Cabral_WebAPI.Controllers
     [ApiController]
     public class StudentController : ControllerBase
     {
-        StudentService ss = new StudentService();
+        StudentServices ss = new StudentServices();
 
         [HttpPost]
         public bool AddStudent(ss student)

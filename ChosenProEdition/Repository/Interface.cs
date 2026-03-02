@@ -13,6 +13,5 @@ namespace BasicStudentInfo.Repository
         bool Add(T entity);
         bool Update(T entity);
         bool Delete(int id);
-        string GetTableName();
     }
 }

@@ -1,33 +1,31 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Data;
-using System.Data.Common;
-using System.Data.SqlClient;
-using System.Linq;
 using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
+using Dapper;
+using BasicStudentInfo;
+using Microsoft.Data.SqlClient;
+
 
 namespace BasicStudentInfo.Repository
 {
     public class GenericRepository<T>: Interface<T> where T : class
     {
         IDbConnection connection;
-        readonly string connectionString = "Server=PL15\\SQLEXPRESS ; Database=cabral_db; Trusted_Connection=True; MultipleActiveResultSets=True";
+        readonly string cs = "Server=PL15\\SQLEXPRESS ; Database=cabral_db; Trusted_Connection=True; MultipleActiveResultSets=True";
         public GenericRepository()
         {
-             connection = new IDbConnection(connectionString);
+             connection = new SqlConnection(cs);
         }
 
         public string GetTableName(){
             string tableName = "";
             var type = typeof(T);
-            var tableAttr = type.GetCustomAttributes<TableAttribute>();
+            var tableAttr = type.GetCustomAttribute<TableAttribute>();
             if (tableAttr != null) {
                 tableName = $"[{tableAttr.Name}]";
             }
+            return tableName;
         }
         public string GetColumnNames(bool excludeKey = true)
         {
