@@ -61,7 +61,7 @@ namespace BasicStudentInfo.Repository
             string query = $"INSERT INTO {tableName} ({columns}) VALUES ({values})";
 
             int affectedRow = 0;
-            affectedRow = connection.Execute(query, Entity);
+            affectedRow = connection.Execute(query, entity);
             return affectedRow == 1;
         }
 

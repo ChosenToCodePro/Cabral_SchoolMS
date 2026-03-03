@@ -10,7 +10,8 @@ namespace ProEditionFiles.Repository
 {
     public class StudentRepository : GenericRepository<StudentModels>
     {
-        public StudentRepository(){
+        public StudentRepository()
+        {
 
         }
 
